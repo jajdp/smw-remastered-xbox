@@ -1,0 +1,72 @@
+diff --git a/Scripts/Autoload/SettingsManager.gd b/Scripts/Autoload/SettingsManager.gd
+index 00769c1e7d..a02d49270b 100644
+--- a/Scripts/Autoload/SettingsManager.gd
++++ b/Scripts/Autoload/SettingsManager.gd
+@@ -116,6 +116,8 @@ func verify_settings() -> void:
+ 	save_settings()
+ 
+ func apply_video_settings(settings) -> void:
++	if OS.has_feature("xbox"):
++		return
+ 	var res = settings.resolution
+ 	if res is String:
+ 		res = res.replace(")", "")
+diff --git a/Scripts/UI/rom_checker.gd b/Scripts/UI/rom_checker.gd
+index 7ea213eac1..79967f1fd8 100644
+--- a/Scripts/UI/rom_checker.gd
++++ b/Scripts/UI/rom_checker.gd
+@@ -37,6 +37,8 @@ func verify_rom() -> bool:
+ 	return valid_hashes.has(FileAccess.get_sha256("user://baserom.sfc"))
+ 
+ func proceed() -> void:
++	if Xbox.vuelve(self):
++		return
+ 	TransitionManager.transition_to_menu("res://Instances/UI/Menus/disclaimer.tscn", self)
+ 
+ func success() -> void:
+diff --git a/Scripts/UI/settings_section.gd b/Scripts/UI/settings_section.gd
+index 4276803158..4613cbd0f1 100644
+--- a/Scripts/UI/settings_section.gd
++++ b/Scripts/UI/settings_section.gd
+@@ -14,6 +14,9 @@ var sprite_options := {}
+ func _ready() -> void:
+ 	option_nodes.clear()
+ 	for i in $VBoxContainer.get_children():
++		if OS.has_feature("xbox") and i is SelectableOptionNode and i.settings_value in ["resolution", "window_type", "vsync_enabled"]:
++			i.hide()
++			continue
+ 		if i is OptionNode:
+ 			option_nodes.append(i)
+ 	spawn()
+diff --git a/project.godot b/project.godot
+index 2070a6e7dd..0284ef0c83 100644
+--- a/project.godot
++++ b/project.godot
+@@ -26,6 +26,7 @@ run/main_scene="uid://dvbp0nouhoin8"
+ config/use_custom_user_dir=true
+ config/custom_user_dir_name="SuperMarioWorldRemastered"
+ config/features=PackedStringArray("4.4")
++boot_splash/bg_color=Color(0, 0, 0, 1)
+ boot_splash/show_image=false
+ boot_splash/fullsize=false
+ boot_splash/use_filter=false
+@@ -47,6 +48,7 @@ CoopManager="*res://Instances/Autoloads/coop_manager.tscn"
+ BetterTerrain="*res://addons/better-terrain/BetterTerrain.gd"
+ AchievementManager="*res://Instances/Autoloads/achievement_manager.tscn"
+ OnlineManager="*res://Instances/Autoloads/online_manager.tscn"
++Xbox="*res://Xbox/Xbox.gd"
+ 
+ [debug]
+ 
+@@ -543,8 +545,9 @@ rapier_2d/solver/damping_ratio=0.5
+ 
+ textures/canvas_textures/default_texture_filter=0
+ textures/canvas_textures/default_texture_repeat=2
+-renderer/rendering_method="gl_compatibility"
+-renderer/rendering_method.mobile="gl_compatibility"
++renderer/rendering_method="mobile"
++renderer/rendering_method.mobile="mobile"
++rendering_device/driver.windows="d3d12"
+ textures/vram_compression/import_etc2_astc=true
+ textures/decals/filter=0
+ textures/light_projectors/filter=0

@@ -1,0 +1,65 @@
+# Nothing that belongs to the game ever goes in here. Blocked by extension, so it cannot slip in
+# by accident, and not as a substitute for reading NOTICE.md.
+
+# ROM dumps, and what comes out of them
+*.sfc
+*.smc
+*.zip
+*.7z
+*.rar
+
+# the game: its data, its pictures and its sound
+*.pck
+*.ctex
+*.scn
+*.ogg
+*.wav
+*.mp3
+
+# executables, debug info and packages
+*.exe
+*.dll
+*.pdb
+*.map
+*.lib
+*.obj
+*.msix
+*.msixbundle
+*.appx
+*.appxbundle
+*.appxsym
+*.appxupload
+
+# signing certificates: yours is yours
+*.pfx
+*.p12
+*.cer
+*.snk
+*_TemporaryKey.*
+
+# saves and what the game writes beside itself
+*.srm
+*.sav
+Saves/
+settings.cfg
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+
+# editors and OS
+.vs/
+.vscode/
+.idea/
+*.swp
+*.tmp
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Your own images for the package (docs/ASSETS.md); no game art is distributed here.
+package/Mosaicos/
+
+# The shaders' recipes your console has kept (docs/HOW-IT-WORKS.md): compiled code of the game.
+package/recipes.bin
