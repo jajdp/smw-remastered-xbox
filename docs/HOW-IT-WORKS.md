@@ -113,12 +113,36 @@ it opens again by itself, waiting 4 seconds before touching the GPU, and goes ba
 would close, so as not to go round in circles.
 
 **What makes it rarer.** Not starting an image until the console has shown the one before. It is also what keeps the controller's
-response short: there is never more than one image waiting.
+response short, as the next section tells.
+
+## One image waiting, and no more
+
+The console takes an image each time the screen changes, and gives a notice when it does. The engine waits for that notice before starting
+the next one, so that there is never more than one waiting: from reading the controller to the screen it takes 33 milliseconds, two changes
+of the screen.
+
+**In 1.0.0, if the notice took more than 100 milliseconds, the next image went ahead without it.** The notice came later, and was one too
+many: from then on two images waited instead of one, and everything was seen 17 milliseconds later, until the game was closed. It happened
+above all on coming back from Home, and it added up.
+
+**Now an image is not drawn without its notice.** If none comes in a whole second, one goes ahead all the same, in case the notice was lost.
+And if there is still one too many for twenty images in a row, the engine uses up the notice that is left over, and the queue goes back to
+one.
+
+Measured on 2027-01-01. What the controller and the television add is not counted:
+
+| From reading the controller to the screen | Series S | Series X |
+|---|---|---|
+| Just opened | 33 ms | 33 ms |
+| 1.0.0, after going out to Home and coming back six times | 50 ms | 33 ms |
+| 1.0.1, after the same | 33 ms | 33 ms |
 
 ## Going back to where you were
 
-Developer Mode ends the game when you go out to Home, without warning it in time to save, and the game only saves on the map. So `Xbox.gd`
-keeps where you are, once a second and also when the game loses the screen:
+Going out to Home does not always end the game. If you come back to it through the guide —the **Xbox** button, down to the game, and
+**A**—, it goes on where it was. But if you open it again from Dev Home, or open another game in between, the console ends it, without
+warning it in time to save, and the game only saves on the map. So `Xbox.gd` keeps where you are, once a second and also when the game loses
+the screen:
 
 1. The level, the last firm ground the first player stood on, the coins, the lives, the time, the points, what each one had on, their
    Yoshis, how many players there are and which controller each one has.
@@ -181,7 +205,7 @@ They are words in a text file, `LocalState\options.txt`, separated by spaces. Wi
 | `sin-recetas` | Does not use the shaders' recipes |
 | `recetas=3` | How many threads make them. One, if nothing is said |
 | `sin-espera` | Starts each image without waiting for the one before |
-| `espera=50` | How long it waits for it at most, in milliseconds. 100, if nothing is said |
+| `espera=50` | How long it waits for it before leaving an image without drawing, in milliseconds. 100, if nothing is said |
 | `stall=stop` or `stall=lost` | Makes the GPU stop, or be lost, once, to see the game open again |
 | `mando-de-prueba` | Presses what `LocalState\mando.txt` says, as on a controller: `menu:120 espera:800 derecha+b:2000 a`. The other three players, `mando2.txt` to `mando4.txt` |
 | Any that starts with `--` | Is passed to the game, as an argument |
@@ -192,15 +216,20 @@ And `LocalState\renderer.txt`, with the word `forward_plus`, changes the rendere
 
 ## How this was verified
 
-**The recipe.** On 2026-12-27, the whole guide was followed from an empty folder, copying its commands one by one, up to a new game on a
-Series S: downloading, building, putting the game together, the package, the seed, installing it, giving it the ROM, updating it and removing
-it. What is done in the portal was done with the same requests its page sends, not from a browser.
+**The recipe.** On 2026-12-27, with 1.0.0, the whole guide was followed from an empty folder, copying its commands one by one, up to a new
+game on a Series S: downloading, building, putting the game together, the package, the seed, installing it, giving it the ROM, updating it
+and removing it. What is done in the portal was done with the same requests its page sends, not from a browser. On 2027-01-01, with 1.0.1, it
+was followed again from an empty folder, up to the signed package, and also from one that had 1.0.0.
 
 **The engine is the one that was tried.** The engine that came out of the guide has, function by function, the same code as the one that was
-tried on both consoles: 175,998 names, all of them in the same place. All that changes is the addresses of data, because the folder it was
-built in is another one. And of the 6,064 files of the game, three change: Godot puts some of their numbers at random every time.
+tried on both consoles: 175,999 names, all of them in the same place. All that changes is the addresses of data, because the folder it was
+built in is another one. And of the 6,064 files of the game, all that changes is the numbers Godot puts at random every time.
 
-**On the consoles**, with that package:
+**On the consoles, 1.0.1.** Its engine only changes in [how an image waits](#one-image-waiting-and-no-more), and that is what was tried
+again, on both: opening the game eight times, going out to Home and coming back six, and a notice lost and an image too many, made on purpose.
+Also updating it over the version before: the saves and the settings, the same byte for byte. Nobody has played it with a controller yet.
+
+**On the consoles, 1.0.0:**
 
 | What was checked | Series S | Series X |
 |---|---|---|

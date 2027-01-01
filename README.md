@@ -55,11 +55,12 @@ These are the things that cost time. The recipe already deals with all of them:
 | 2 | The game closes a second after opening it, with the GPU lost (`0x887a0020`) | It is one kind of texture, `R32G32B32_FLOAT`, the one Godot keeps its curves in: the console says it takes it, and loses the GPU when it is used. The engine now refuses it, and Godot falls back on the one with alpha. **It happens to any Godot game with a curve in it** |
 | 3 | The game closes when the credits begin | Their text, `credits.txt`, is not in the published builds: Godot leaves text files out unless it is told otherwise. Here it goes in |
 | 4 | Every time it is opened, it stops for up to 0.8 seconds the first time each thing comes up | The console's driver keeps no compiled shader, and asking it for one loses the GPU. What is kept is what each one is made from, and a thread in the background makes them again on every start |
-| 5 | Going out to Home ends the game, which only saves on the map | Where you are is kept once a second, apart from your saves, and the game goes back there, paused: the same spot, coins, lives, time, players and controllers |
+| 5 | Going out to Home can end the game, which only saves on the map | Where you are is kept once a second, apart from your saves, and the game goes back there, paused: the same spot, coins, lives, time, players and controllers |
 | 6 | Star Road 1 does not get to 60 FPS on a Series S | It has 2,349 blocks and coins, and the game draws them all. On the console only the ones on the screen are |
 | 7 | Now and then, just after opening it, the picture freezes | The console has taken the GPU away from it. A thread watches for that, and the game opens again by itself |
 | 8 | **OPTIONS** offers to change a window that is not there | Those three options are hidden on the console |
 | 9 | The package does not fit, though there is room | A first installation goes through a small part of the console. A minimal package goes in first, and the real one as an update |
+| 10 | After coming back from Home everything is seen 17 ms later, and it adds up until the game is closed | If the console took long to say that it had shown an image, the next one went ahead without waiting, and stayed in the queue for good. Now it is not drawn until the console says so |
 
 [HOW-IT-WORKS.md](docs/HOW-IT-WORKS.md) has the detail.
 

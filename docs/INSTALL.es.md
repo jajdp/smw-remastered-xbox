@@ -149,10 +149,11 @@ El juego no saca nada de ella: solo comprueba que la tienes. Sin ella no empieza
 - **De dos a cuatro jugadores:** **PLAY GAME** pregunta **HOW MANY PLAYERS?**, y después cada uno pulsa un botón de su propio mando. Con la
   partida ya empezada, en el mapa, **Menú** → **PLAYER SETUP**.
 - **ONLINE** está hecho para ratón: con el mando se abre y se sale con **B**, pero no se llega a sus campos.
-- **Salir con el botón Xbox:** la consola cierra el juego, que es lo que hace el modo desarrollador. Al abrirlo otra vez vuelve él solo, en
-  unos 10 segundos, **a donde estabas, y en pausa**: el mismo nivel y el mismo sitio, con tus monedas, vidas, tiempo y puntos, lo que
-  llevabas puesto, y los demás jugadores con sus mandos. Con **B** apretado mientras se abre, va al título. En un nivel que avanza solo,
-  vuelve al principio de ese nivel.
+- **Salir con el botón Xbox:** el juego espera, y si vuelves a él por la guía —otra vez el botón **Xbox**, bajar hasta el juego y **A**—
+  sigue donde estaba. Si lo abres otra vez desde Dev Home, o abres otro juego entre medias, la consola lo cierra. Pero entonces vuelve él
+  solo, en unos 10 segundos, **a donde estabas, y en pausa**: el mismo nivel y el mismo sitio, con tus monedas, vidas, tiempo y puntos,
+  lo que llevabas puesto, y los demás jugadores con sus mandos. Con **B** apretado mientras se abre, va al título. En un nivel que avanza
+  solo, vuelve al principio de ese nivel.
 - **Tus partidas** son las del propio juego, y nada de lo anterior las toca. Las del PC también valen: son los archivos de
   `%APPDATA%\SuperMarioWorldRemastered\Saves\Super Mario World`, y van en el mismo sitio dentro de la carpeta del paso 8, con el juego
   cerrado.

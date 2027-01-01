@@ -55,11 +55,12 @@ Esto es lo que costó tiempo. La receta ya se ocupa de todo:
 | 2 | El juego se cierra un segundo después de abrirlo, con la gráfica perdida (`0x887a0020`) | Es una clase de textura, `R32G32B32_FLOAT`, en la que Godot guarda sus curvas: la consola dice que la admite, y pierde la gráfica cuando se usa. Ahora el motor la rechaza, y Godot recurre a la que lleva transparencia. **Le pasa a cualquier juego de Godot que tenga una curva** |
 | 3 | El juego se cierra cuando empiezan los créditos | Su texto, `credits.txt`, no está en las versiones publicadas: Godot deja fuera los archivos de texto si no se le dice otra cosa. Aquí va dentro |
 | 4 | Cada vez que se abre, se para hasta 0,8 segundos la primera vez que sale cada cosa | El controlador de la consola no guarda ningún sombreador compilado, y pedírselo pierde la gráfica. Lo que se guarda es de qué está hecho cada uno, y un hilo en segundo plano los hace otra vez en cada arranque |
-| 5 | Salir a la pantalla de inicio termina el juego, que solo guarda en el mapa | Dónde estás se guarda una vez por segundo, aparte de tus partidas, y el juego vuelve ahí, en pausa: el mismo sitio, monedas, vidas, tiempo, jugadores y mandos |
+| 5 | Salir a la pantalla de inicio puede terminar el juego, que solo guarda en el mapa | Dónde estás se guarda una vez por segundo, aparte de tus partidas, y el juego vuelve ahí, en pausa: el mismo sitio, monedas, vidas, tiempo, jugadores y mandos |
 | 6 | Star Road 1 no llega a 60 FPS en una Series S | Tiene 2349 bloques y monedas, y el juego los dibuja todos. En la consola, solo los que están en pantalla |
 | 7 | De vez en cuando, recién abierto, la imagen se congela | La consola le ha quitado la gráfica. Un hilo lo vigila, y el juego se abre otra vez solo |
 | 8 | **OPTIONS** ofrece cambiar una ventana que no existe | Esas tres opciones se esconden en la consola |
 | 9 | El paquete no cabe, aunque hay sitio | La primera instalación pasa por una zona pequeña de la consola. Entra primero un paquete mínimo, y el de verdad después, como actualización |
+| 10 | Al volver de la pantalla de inicio, todo se ve 17 ms más tarde, y se va sumando hasta que se cierra el juego | Si la consola tardaba en avisar de que había enseñado una imagen, la siguiente se entregaba sin esperar, y se quedaba en la cola para siempre. Ahora no se dibuja hasta que llega el aviso |
 
 [HOW-IT-WORKS.es.md](docs/HOW-IT-WORKS.es.md) tiene el detalle.
 

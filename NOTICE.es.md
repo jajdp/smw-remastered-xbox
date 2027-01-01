@@ -22,7 +22,7 @@ juego, y los demás proyectos, de donde los publican sus autores, en tu PC, cuan
 | | Líneas | Qué es | Licencia |
 |---|---|---|---|
 | `patches/01-xbox-support.patch` | 5665 añadidas y 145 quitadas, en 45 archivos, y las 1357 de alrededor | El soporte de Xbox de [sjb9999/xbox-engine-test](https://github.com/sjb9999/xbox-engine-test), que parte de [a-zhirnov/godot-xbox](https://github.com/a-zhirnov/godot-xbox). Las de alrededor son de Godot. Nuestro solo es haberlo pasado de Godot 4.7.1 a 4.7.2 y dejar fuera lo que esta compilación no usa | MIT |
-| `patches/02-smw-remastered.patch` | 13 quitadas, y 455 alrededor de las nuestras, en 10 archivos | De ese soporte y de Godot. Las 1008 que añade son nuestras | MIT |
+| `patches/02-smw-remastered.patch` | 13 quitadas, y 461 alrededor de las nuestras, en 10 archivos | De ese soporte y de Godot. Las 1073 que añade son nuestras | MIT |
 | `patches/03-game.patch` | 2 quitadas, y 36 alrededor de las nuestras, en 4 archivos | Código y ajustes del juego: [Boswer811/Super-Mario-World-Remastered-Plus](https://github.com/Boswer811/Super-Mario-World-Remastered-Plus), que sale de [JHDev2006/Super-Mario-World-Remastered-Public](https://github.com/JHDev2006/Super-Mario-World-Remastered-Public). Las 12 que añade son nuestras | ISC |
 | `patches/LICENSE-Godot.txt` y `patches/LICENSE-game.txt` | 20 y 7 | Las licencias de todo lo de arriba, que van a donde vayan esos parches | — |
 

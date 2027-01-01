@@ -148,10 +148,11 @@ The game takes nothing out of it: it only checks that you have it. Without it, i
 - **Two to four players:** **PLAY GAME** asks **HOW MANY PLAYERS?**, and then each one presses a button on their own controller. With the
   game already begun, on the map, **Menu** → **PLAYER SETUP**.
 - **ONLINE** is made for a mouse: with a controller you can open it and leave it with **B**, but not get to its fields.
-- **Going out with the Xbox button:** the console closes the game, which is what Developer Mode does. Open it again and it goes back by
-  itself, in some 10 seconds, **to where you were, and paused**: the same level and the same spot, with your coins, lives, time and
-  points, what you had on, and the other players with their controllers. Holding **B** as it opens takes you to the title. In a level that
-  moves on by itself, it goes back to the beginning of that level.
+- **Going out with the Xbox button:** the game waits, and if you come back to it through the guide —the **Xbox** button again, down to the
+  game, and **A**— it goes on where it was. If you open it again from Dev Home, or open another game in between, the console closes it. But
+  then it goes back by itself, in some 10 seconds, **to where you were, and paused**: the same level and the same spot, with your coins,
+  lives, time and points, what you had on, and the other players with their controllers. Holding **B** as it opens takes you to the title.
+  In a level that moves on by itself, it goes back to the beginning of that level.
 - **Your saves** are the game's own, and nothing of the above touches them. The ones from the PC work here too: they are the files in
   `%APPDATA%\SuperMarioWorldRemastered\Saves\Super Mario World`, and they go in the same place inside the folder of step 8, with the game
   closed.
