@@ -227,8 +227,8 @@ juego solo cambian los números que Godot pone al azar cada vez.
 
 **En las consolas, la 1.0.1.** En su motor solo cambia [cómo espera una imagen](#una-imagen-esperando-y-ninguna-más), y eso es lo que se ha
 vuelto a probar, en las dos: abrir el juego ocho veces, salir a la pantalla de inicio y volver seis, y un aviso perdido y una imagen de más,
-hechos a propósito. También actualizarlo sobre la versión anterior: las partidas y los ajustes, iguales byte a byte. Con un mando, todavía
-no la ha jugado nadie.
+hechos a propósito. También actualizarlo sobre la versión anterior: las partidas y los ajustes, iguales byte a byte. Con un mando, la ha
+jugado una persona en una Series S: un minuto en *Yoshi's Island 3*, a 60 FPS.
 
 **En las consolas, la 1.0.0:**
 

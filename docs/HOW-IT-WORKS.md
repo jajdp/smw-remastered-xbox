@@ -227,7 +227,8 @@ built in is another one. And of the 6,064 files of the game, all that changes is
 
 **On the consoles, 1.0.1.** Its engine only changes in [how an image waits](#one-image-waiting-and-no-more), and that is what was tried
 again, on both: opening the game eight times, going out to Home and coming back six, and a notice lost and an image too many, made on purpose.
-Also updating it over the version before: the saves and the settings, the same byte for byte. Nobody has played it with a controller yet.
+Also updating it over the version before: the saves and the settings, the same byte for byte. With a controller, one person has played it on a
+Series S: a minute in *Yoshi's Island 3*, at 60 FPS.
 
 **On the consoles, 1.0.0:**
 

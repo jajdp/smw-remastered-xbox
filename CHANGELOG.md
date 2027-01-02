@@ -2,6 +2,15 @@
 
 All notable changes to this recipe. Dates are `YYYY-MM-DD`.
 
+## 1.0.2 — 2027-01-01
+
+Nothing changes in the recipe: only the documentation does. Coming from 1.0.1, there is nothing to do.
+
+### Changed
+
+- **1.0.1 has been played with a controller**, on a Series S: a minute in *Yoshi's Island 3*, at 60 FPS, and it goes well. The documentation used
+  to say that nobody had.
+
 ## 1.0.1 — 2027-01-01
 
 Only the engine changes. To have it, pull the recipe and build again, as in
